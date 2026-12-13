@@ -43,7 +43,7 @@ object AppRegistry {
             githubOwner = "maxiusofmaximus",
             githubRepo = "excubia",
             icon = "🔔",
-            description = "Monitoreo en tiempo real y acciones remotas para tus agentes.",
+            description = "Alfred, tu agente de programación: trabaja en tus carpetas y te pide permiso desde el PC o el móvil.",
             accentColorHex = 0xFF10B981
         )
     )

@@ -50,8 +50,8 @@ impl DesktopApp {
 pub const APPS: &[DesktopApp] = &[
     DesktopApp {
         name: "Excubia",
-        description: "Supervisión de agentes de IA desde el PC y el móvil",
-        description_en: "Supervise AI agents from your PC and phone",
+        description: "Alfred, tu agente de programación: trabaja en tus carpetas y te pide permiso desde el PC o el móvil",
+        description_en: "Alfred, your coding agent: works in your folders and asks permission from your PC or phone",
         accent: 0x10b981,
         owner: "maxiusofmaximus",
         repo: "excubia",
