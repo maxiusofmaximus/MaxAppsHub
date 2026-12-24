@@ -2089,7 +2089,19 @@ impl Render for Hub {
             .track_focus(&self.focus)
             .on_key_down(cx.listener(|this, event: &KeyDownEvent, _, cx| {
                 let keys = &event.keystroke;
-                if this.screen != Screen::Apps || keys.modifiers.control || keys.modifiers.platform {
+                if this.screen != Screen::Apps {
+                    return;
+                }
+                let mods = &keys.modifiers;
+                let paste = (keys.key == "v" && mods.control && !mods.alt) || (keys.key == "insert" && mods.shift && !mods.control);
+                if paste {
+                    if let Some(text) = cx.read_from_clipboard().and_then(|item| item.text()) {
+                        this.search.push_str(&pasted_search(&text));
+                        cx.notify();
+                    }
+                    return;
+                }
+                if mods.control || mods.platform {
                     return;
                 }
                 match keys.key.as_str() {
@@ -2108,6 +2120,17 @@ impl Render for Hub {
         let root = if wide { root.flex_row() } else { root.flex_col() };
         root.child(sidebar).child(panel)
     }
+}
+
+/// Clipboard text as it goes into the one-line search box: no line breaks or tabs, and never a whole document.
+fn pasted_search(text: &str) -> String {
+    text.split(|c: char| c.is_whitespace() || c.is_control())
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
+        .chars()
+        .take(80)
+        .collect()
 }
 
 /// A Windows error box with `text`: the only way to tell the user why the window did not open.
@@ -2210,6 +2233,14 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pasted_text_fits_the_one_line_search_box() {
+        assert_eq!(pasted_search("Excubia"), "Excubia");
+        assert_eq!(pasted_search("  ARK\tASA\r\nConfig \n"), "ARK ASA Config");
+        assert_eq!(pasted_search(" \r\n"), "");
+        assert_eq!(pasted_search(&"ñ".repeat(500)).chars().count(), 80);
+    }
 
     fn row(name: &str, installed: Option<&str>, latest: Option<&str>) -> Row {
         Row {
