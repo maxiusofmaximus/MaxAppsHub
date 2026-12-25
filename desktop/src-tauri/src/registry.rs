@@ -80,16 +80,16 @@ pub const APPS: &[DesktopApp] = &[
         show_notes: false,
     },
     DesktopApp {
-        name: "ARK ASA Config Manager",
-        description: "Configuración del servidor dedicado de ARK: Survival Ascended",
-        description_en: "Settings for the ARK: Survival Ascended dedicated server",
+        name: "ARK ASA Server Manager",
+        description: "Gestiona tu servidor dedicado de ARK: Survival Ascended: ajustes, mods y copias",
+        description_en: "Manage your ARK: Survival Ascended dedicated server: settings, mods and backups",
         accent: 0xf59e0b,
         owner: "maxiusofmaximus",
-        repo: "ArkASA-Servidor-Dedicado",
+        repo: "ark-asa-server-manager",
         tag_prefix: "v",
         asset_suffix: "-setup.exe",
         // Not verified on this PC yet: the name the installer writes is assumed.
-        delivery: Delivery::Installer { display_name: "ARK ASA Config Manager", kind: InstallerKind::Nsis },
+        delivery: Delivery::Installer { display_name: "ARK ASA Server Manager", kind: InstallerKind::Nsis },
         // From frontend/src/i18n/translations.ts of its repo: en, es, de, pt, fr.
         languages: &["English", "Español", "Deutsch", "Português", "Français"],
         requirements: "",

@@ -493,6 +493,6 @@ mod tests {
     fn ink_on_takes_white_or_the_ink_by_contrast() {
         assert_eq!(ink_on(0x10b981), INK); // Excubia
         assert_eq!(ink_on(0x6366f1), 0xffffff); // Download Lovable
-        assert_eq!(ink_on(0xf59e0b), INK); // ARK ASA Config Manager
+        assert_eq!(ink_on(0xf59e0b), INK); // ARK ASA Server Manager
     }
 }

@@ -2237,7 +2237,7 @@ mod tests {
     #[test]
     fn pasted_text_fits_the_one_line_search_box() {
         assert_eq!(pasted_search("Excubia"), "Excubia");
-        assert_eq!(pasted_search("  ARK\tASA\r\nConfig \n"), "ARK ASA Config");
+        assert_eq!(pasted_search("  ARK\tASA\r\nServer \n"), "ARK ASA Server");
         assert_eq!(pasted_search(" \r\n"), "");
         assert_eq!(pasted_search(&"ñ".repeat(500)).chars().count(), 80);
     }
@@ -2325,7 +2325,7 @@ mod tests {
     fn initials_come_from_the_first_two_words() {
         assert_eq!(initials("Excubia"), "E");
         assert_eq!(initials("Download Lovable"), "DL");
-        assert_eq!(initials("ARK ASA Config Manager"), "AA");
+        assert_eq!(initials("ARK ASA Server Manager"), "AA");
     }
 
     #[test]
