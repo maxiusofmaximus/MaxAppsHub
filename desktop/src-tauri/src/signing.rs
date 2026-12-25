@@ -5,7 +5,7 @@
 use ed25519_dalek::{Signature, Verifier, VerifyingKey};
 
 /// The public half of the update key. The private half is kept outside the repository.
-const UPDATE_PUBLIC_KEY: &str = "bc13b8fbe6c00d10b35a72a82acf95702e06f4582c7b2b9536ef3bb24bced537";
+const UPDATE_PUBLIC_KEY: &str = "85d7d2a57ff7817c3ebdfc1549bde6834f899a8bf4d2a24bbef45f1a1b7fc1e9";
 
 /// True when `signature_hex` (64 bytes, hex) is the update key's signature of `bytes`.
 pub fn verified(signature_hex: &str, bytes: &[u8]) -> bool {
@@ -39,7 +39,7 @@ mod tests {
     #[test]
     fn the_built_in_key_accepts_a_release_signed_with_the_private_key() {
         // Made with the update key: openssl pkeyutl -sign -rawin on this exact text.
-        let signature = "031d885e25a36cb3d493730524d9d994d439498e43348bac9fa1113d927ff84583eda2d5ca0cfde1d38f987b82cc8c55f080bf1222f99c8872de8a6844a9840b";
+        let signature = "b70aaaafe9ea08d94c0af90d7799eeddad06d3063e9dc3cb4042f5befcc83ce46037a6641bfcbe8d2fef7d848f48759c6e6d4493fe36a40f80c859d4e4154d02";
         assert!(verified(signature, b"maxapps-hub-update-test"));
         assert!(!verified(signature, b"maxapps-hub-update-test!"));
     }
